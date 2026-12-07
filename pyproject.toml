@@ -1,0 +1,19 @@
+[project]
+name = "catdogs"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "scikit-learn>=1.9.1",
+    "telethon>=1.46.0",
+    "python-dotenv>=1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "snakeviz>=2.2.2",
+]
