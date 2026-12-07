@@ -1,59 +1,61 @@
+**Language / Язык:** English · [Русский](ru/README.md)
+
 # catdogs
 
-Классификатор изображений: бот принимает фото в личных сообщениях Telegram и отвечает, кто на фото - кошка (Cat) или собака (Dog).
+Image classifier: a bot receives photos in Telegram direct messages and replies with who is in the photo - a cat (Cat) or a dog (Dog).
 
-## Как это работает
+## How it works
 
-1. `src/process_data.py` - читает сырые фото из `data/raw/Cat` и `data/raw/Dog`, приводит их к тензорам 64x64 RGB и сохраняет датасет в `data/processed/dataset.npz`
-2. `src/train.py` - обучает LogisticRegression (scikit-learn) на пикселях и сохраняет модель в `models/test1.joblib`
-3. `src/main.py` - Telethon-бот: на каждое личное сообщение с фото прогоняет его через `src/detector.py` и отвечает результатом
+1. `src/process_data.py` - reads raw photos from `data/raw/Cat` and `data/raw/Dog`, converts them to 64x64 RGB tensors and saves the dataset to `data/processed/dataset.npz`
+2. `src/train.py` - trains LogisticRegression (scikit-learn) on raw pixels and saves the model to `models/test1.joblib`
+3. `src/main.py` - a Telethon bot: for every direct message with a photo it runs it through `src/detector.py` and replies with the result
 
-## Датасет
+## Dataset
 
-Исходные фото - [Kaggle Cat vs Dog Dataset](https://www.kaggle.com/datasets/karakaggle/kaggle-cat-vs-dog-dataset). Скачайте архив и разложите фото по папкам `data/raw/Cat` и `data/raw/Dog` перед сборкой датасета.
+Source photos - [Kaggle Cat vs Dog Dataset](https://www.kaggle.com/datasets/karakaggle/kaggle-cat-vs-dog-dataset). Download the archive and put the photos into `data/raw/Cat` and `data/raw/Dog` before building the dataset.
 
-## Структура
+## Structure
 
 ```
 src/
-  config.py        # константы, пути и переменные окружения
-  process_data.py  # сборка датасета из сырых фото
-  train.py         # обучение модели
-  detector.py      # инференс: AnimalDetector + AnimalKind
-  main.py          # Telegram-бот
+  config.py        # constants, paths and environment variables
+  process_data.py  # dataset assembly from raw photos
+  train.py         # model training
+  detector.py      # inference: AnimalDetector + AnimalKind
+  main.py          # Telegram bot
 data/
-  raw/             # сырые фото: data/raw/Cat и data/raw/Dog
+  raw/             # raw photos: data/raw/Cat and data/raw/Dog
   processed/       # dataset.npz
-models/            # обученные модели (.joblib)
+models/            # trained models (.joblib)
 ```
 
-## Запуск
+## Getting started
 
 ```bash
 uv sync
 ```
 
-Создайте `.env` по шаблону `.env.example` и заполните данными приложения с [my.telegram.org](https://my.telegram.org):
+Create `.env` from the `.env.example` template and fill it with the app credentials from [my.telegram.org](https://my.telegram.org):
 
 ```bash
 cp .env.example .env
 ```
 
-Затем:
+Then:
 
 ```bash
-uv run python src/process_data.py   # собрать датасет
-uv run python src/train.py          # обучить модель
-uv run python src/main.py           # запустить бота
+uv run python src/process_data.py   # build the dataset
+uv run python src/train.py          # train the model
+uv run python src/main.py           # run the bot
 ```
 
-## Переменные окружения
+## Environment variables
 
-| Переменная | Описание |
+| Variable | Description |
 | --- | --- |
-| `TG_API_ID` | API ID приложения Telegram |
-| `TG_API_HASH` | API Hash приложения Telegram |
-| `TG_PHONE` | Телефон аккаунта |
-| `TG_TARGETS` | Чаты, на которые реагирует бот, через запятую |
+| `TG_API_ID` | Telegram app API ID |
+| `TG_API_HASH` | Telegram app API Hash |
+| `TG_PHONE` | Account phone number |
+| `TG_TARGETS` | Chats the bot reacts to, comma-separated |
 
-`.env`, файлы сессий (`*.session`), `data/`, `models/` и `temp/` не коммитятся - см. `.gitignore`.
+`.env`, session files (`*.session`), `data/`, `models/` and `temp/` are not committed - see `.gitignore`.
