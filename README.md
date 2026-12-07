@@ -8,6 +8,10 @@
 2. `src/train.py` - обучает LogisticRegression (scikit-learn) на пикселях и сохраняет модель в `models/test1.joblib`
 3. `src/main.py` - Telethon-бот: на каждое личное сообщение с фото прогоняет его через `src/detector.py` и отвечает результатом
 
+## Датасет
+
+Исходные фото - [Kaggle Cat vs Dog Dataset](https://www.kaggle.com/datasets/karakaggle/kaggle-cat-vs-dog-dataset). Скачайте архив и разложите фото по папкам `data/raw/Cat` и `data/raw/Dog` перед сборкой датасета.
+
 ## Структура
 
 ```
