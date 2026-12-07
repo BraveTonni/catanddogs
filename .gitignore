@@ -1,0 +1,29 @@
+# Секреты и окружение
+.env
+
+# Telethon-сессии (авторизация в Telegram)
+*.session
+*.session-journal
+
+# Данные, модели, временные файлы
+data/
+models/
+temp/
+
+# Профилирование
+*.prof
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Виртуальные окружения
+.venv/
+venv/
+
+# Кэш инструментов
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
