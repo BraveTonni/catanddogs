@@ -1,4 +1,4 @@
-**Язык / Language:** Русский · [English](../README.md)
+**Язык / Language:** Русский · [English](../../README.md)
 
 # catdogs
 
