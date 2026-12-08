@@ -1,13 +1,11 @@
-import joblib
-import numpy as np
-
-from sklearn.linear_model import LogisticRegression
-
-from process_data import build_image_tensor
-
 from enum import StrEnum
 
+import joblib
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
 from config import DOG_DIR, MODEL_PATH
+from process_data import build_image_tensor
 
 
 class AnimalKind(StrEnum):
